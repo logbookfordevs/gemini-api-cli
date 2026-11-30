@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { COMMON_OPTIONS, CliError, VERSION, loadEnv } from './common.js';
 import { tts } from './commands/tts.js';
 import { music } from './commands/music.js';
+import { pricing } from './pricing.js';
 
 const COMMANDS = { tts, music };
 
@@ -15,6 +16,7 @@ Commands:
   music     Generate music with Lyria (MP3/WAV)
   schema    Print a command's JSON input schema: gemini-api schema tts|music
   voices    Print prebuilt TTS voice names
+  pricing   Print bundled list prices (estimates, no key required)
 
 Run gemini-api COMMAND --help for options and examples.
 
@@ -33,7 +35,7 @@ export async function main(argv, legacy) {
   let name = word ?? legacy;
   if (word === 'schema') name = legacy ?? (isWord(args[0]) ? args.shift() : undefined);
   if (word === 'voices') name = 'tts';
-  if (word && !['schema', 'voices', ...Object.keys(COMMANDS)].includes(word)) throw new CliError('INVALID_OPTIONS', 'Unknown command; run gemini-api --help');
+  if (word && !['schema', 'voices', 'pricing', ...Object.keys(COMMANDS)].includes(word)) throw new CliError('INVALID_OPTIONS', 'Unknown command; run gemini-api --help');
   if (word === 'schema' && !COMMANDS[name]) throw new CliError('INVALID_OPTIONS', 'Supply a schema target: tts or music');
   const command = COMMANDS[name];
 
@@ -45,6 +47,7 @@ export async function main(argv, legacy) {
 
   if (opts.version) return console.log(VERSION);
   if (opts.help || (!word && !args.length)) return console.log(command?.help ?? HELP);
+  if (word === 'pricing' && !positionals.length) return print(pricing());
   if (positionals.length || !command) throw new CliError('INVALID_OPTIONS', 'Supply a command: tts or music; run gemini-api --help');
   if (word === 'schema') return print(command.schema);
   if (word === 'voices') return print({ schemaVersion: 1, ok: true, voices: command.voices });

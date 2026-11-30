@@ -23,6 +23,7 @@ gemini-api --help
 gemini-api tts --help
 gemini-api schema tts --pretty
 gemini-api voices
+gemini-api pricing --pretty
 gemini-api tts --text 'Olá, mundo!' --style 'Warm Brazilian Portuguese' --voice Kore --out hello.wav
 gemini-api tts --input script.txt --out narration.wav
 printf 'Hello!' | gemini-api tts --out hello.wav
@@ -52,6 +53,10 @@ Generation requires `--out PATH.wav`; the parent directory must already exist. E
 Agent prompt:
 
 > Use `gemini-api schema tts` to discover input. Generate speech with `gemini-api tts --json-input /absolute/job.json --out /absolute/audio.wav`. Inspect exit status and the JSON result. Put speaking directions in `style`. Use `--dry-run` to validate before generation. Do not retry uncertain failures automatically or overwrite files without intent.
+
+## Pricing (`gemini-api pricing`)
+
+Prints the list prices bundled with this CLI as JSON, no key required: per-model `current` rates, `currentUntil` and `scheduled` changes, `asOf` (when the table was last checked) and `source`. TTS is billed per token (`audioTokensPerSecond: 25` converts audio length to output tokens); Lyria is billed per song. These are estimates for the paid standard tier, not your bill: the Gemini API has no spend endpoint for API keys, so check actual spend in AI Studio. Update `src/pricing.js` when Google's [pricing page](https://ai.google.dev/gemini-api/docs/pricing) changes.
 
 ## Music (`gemini-api music`)
 
