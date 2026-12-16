@@ -1,6 +1,6 @@
 import { CliError, ENDPOINT } from './common.js';
 
-export const DEFAULT_MODEL = 'lyria-3.5';
+export const DEFAULT_MODEL = 'lyria-4';
 export const FORMATS = { mp3: 'audio/mpeg', wav: 'audio/wav' };
 export const IMAGE_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 const MAX_IMAGES = 10;

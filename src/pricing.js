@@ -1,5 +1,5 @@
 export const PRICING_SOURCE = 'https://ai.google.dev/gemini-api/docs/pricing';
-export const PRICING_AS_OF = '2026-11-29';
+export const PRICING_AS_OF = '2026-12-16';
 
 // Periods are ordered; `until` is the last day a period applies (inclusive, UTC).
 const MODELS = [
@@ -10,6 +10,7 @@ const MODELS = [
       { from: '2027-01-01', inputPerMillionTokens: 1, outputPerMillionAudioTokens: 18 },
     ],
   },
+  { command: 'music', model: 'lyria-4', unit: 'song', note: 'billed per request, including each editing turn', periods: [{ perSong: 0.1 }] },
   { command: 'music', model: 'lyria-3.5', unit: 'song', periods: [{ perSong: 0.08 }] },
   { command: 'music', model: 'lyria-3-clip-preview', unit: 'song', note: '30-second clip', periods: [{ perSong: 0.04 }] },
 ];
