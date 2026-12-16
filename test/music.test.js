@@ -16,7 +16,7 @@ const reply = (audio, extra = []) => ({ id: 'test', steps: [{ type: 'model_outpu
 
 test('prompt stays text and wav is requested through response_format', () => {
   assert.deepEqual(buildRequest({ prompt: 'Lo-fi beat' }), {
-    model: 'lyria-3.5', input: [{ type: 'text', text: 'Lo-fi beat' }], response_format: { type: 'audio' },
+    model: 'lyria-4', input: [{ type: 'text', text: 'Lo-fi beat' }], response_format: { type: 'audio' },
   });
   const request = buildRequest({ prompt: 'Theme', format: 'wav' }, [{ mimeType: 'image/png', data: 'AAAA' }]);
   assert.deepEqual(request.response_format, { type: 'audio', mime_type: 'audio/wav' });
